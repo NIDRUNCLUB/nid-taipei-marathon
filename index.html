@@ -99,6 +99,7 @@
   <div class="result" id="result">
     <div class="dist" id="dist"></div>
     <div class="modes" id="modes"></div>
+    <div class="tip">🚇 12/20 捷運各主線清晨 05:00 起提早發車（05:00–06:00 班距約 6–20 分鐘），新北投、小碧潭支線維持 06:00。各站首班車時間不同，請先查你上車那一站。</div>
     <div class="muted" style="margin-top:10px">※ 依直線距離概估，僅供參考；實際路線與時間請以 Google 地圖為準。</div>
     <div class="row2">
       <a class="btn ghost" id="gTransit" target="_blank" rel="noopener">🚇 大眾運輸路線</a>
@@ -246,7 +247,7 @@ function render(pos){
   const d = km(pos, DEST), road = d*1.35;
   const modes = [];
   if (road <= 4) modes.push({ic:'🚶', nm:'走路', m:road/4.8*60});
-  modes.push({ic:'🚇', nm:'捷運／公車', m: road<1.5 ? null : 10 + road/28*60 + 13});
+  modes.push({ic:'🚇', nm:'捷運／公車', mrt:true, m: road<1.5 ? null : 10 + road/28*60 + 13});
   modes.push({ic:'🚗', nm:'開車／計程車', m: 10 + road/30*60});
   modes.push({ic:'🛵', nm:'機車', m: 8 + road/25*60});
   modes.push({ic:'🚲', nm:'自行車', m: 5 + road/15*60});
@@ -255,6 +256,10 @@ function render(pos){
     `距離台北市政府直線約 <b>${d<1 ? Math.round(d*1000)+' 公尺' : d.toFixed(1)+' 公里'}</b>`;
   document.getElementById('modes').innerHTML = modes.filter(x=>x.m!==null).map(x=>{
     const m = up5(x.m);
+    const [dh,dm] = dl.split(':').map(Number);
+    if (x.mrt && dh*60+dm-m < 300) return `<div class="mode"><div class="ic">${x.ic}</div>
+      <div><div class="nm">${x.nm}</div><div class="lv">要 <b>${minus(dl,m)}</b> 出門，但捷運 05:00 才發車，可能趕不上熱身，建議搭計程車或開車</div></div>
+      <div class="mn">${m}<small> 分</small></div></div>`;
     return `<div class="mode"><div class="ic">${x.ic}</div>
       <div><div class="nm">${x.nm}</div><div class="lv">${group==='full'?'全馬':'半馬'}熱身 ${dl} 開始 → 最晚 <b>${minus(dl,m)}</b> 出門</div></div>
       <div class="mn">${m}<small> 分</small></div></div>`;
