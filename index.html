@@ -89,10 +89,10 @@
 <!-- 1. 出門時間試算 -->
 <section>
   <h2><span class="no">1</span>我要幾點出門？</h2>
-  <div class="muted" style="margin-bottom:10px">選組別後按下按鈕，用你現在的位置估算到台北市政府要多久，以及寄物截止前最晚幾點要出門。</div>
+  <div class="muted" style="margin-bottom:10px">選組別後按下按鈕，用你現在的位置估算到台北市政府要多久，以及要趕上 NID 熱身最晚幾點要出門。</div>
   <div class="seg" id="seg">
-    <button data-g="full" class="on">全馬<small>寄物至 06:00</small></button>
-    <button data-g="half">半馬<small>寄物至 06:30</small></button>
+    <button data-g="full" class="on">全馬<small>熱身 05:30 開始</small></button>
+    <button data-g="half">半馬<small>熱身 06:00 開始</small></button>
   </div>
   <button class="btn" id="locate">📍 用我的位置估算</button>
   <div class="msg" id="msg"></div>
@@ -197,7 +197,7 @@
 <script>
 // 目的地：台北市政府
 const DEST = {lat:25.0375, lng:121.5637};
-const DEADLINE = {full:'06:00', half:'06:30'};
+const DEADLINE = {full:'05:30', half:'06:00'};
 let group = 'full', lastPos = null;
 
 // 倒數
@@ -245,7 +245,7 @@ function render(pos){
   document.getElementById('modes').innerHTML = modes.filter(x=>x.m!==null).map(x=>{
     const m = up5(x.m);
     return `<div class="mode"><div class="ic">${x.ic}</div>
-      <div><div class="nm">${x.nm}</div><div class="lv">${group==='full'?'全馬':'半馬'}寄物 ${dl} 截止 → 最晚 <b>${minus(dl,m)}</b> 出門</div></div>
+      <div><div class="nm">${x.nm}</div><div class="lv">${group==='full'?'全馬':'半馬'}熱身 ${dl} 開始 → 最晚 <b>${minus(dl,m)}</b> 出門</div></div>
       <div class="mn">${m}<small> 分</small></div></div>`;
   }).join('');
   const o = `${pos.lat},${pos.lng}`, t = `${DEST.lat},${DEST.lng}`;
