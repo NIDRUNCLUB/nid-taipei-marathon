@@ -176,7 +176,6 @@
   <h3>😴 身體狀態</h3>
   <label><input type="checkbox"><span>前一晚吃熟悉的食物</span></label>
   <label><input type="checkbox"><span>充足睡眠休息</span></label>
-  <label><input type="checkbox"><span>減量，別練太硬，放鬆為主</span></label>
   <label><input type="checkbox"><span>準備好比賽當天早餐（麵包／香蕉）</span></label>
 
   <h3>⏰ 比賽當天</h3>
@@ -275,7 +274,7 @@ document.getElementById('locate').onclick = () => {
 
 // 準備清單（存在本機）
 const boxes = [...document.querySelectorAll('.check input')];
-const KEY = 'nid-tpe-marathon-2026-check';
+const KEY = 'nid-tpe-marathon-2026-check-v2';
 const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
 boxes.forEach((b,i)=>{ b.checked = !!saved[i]; b.onchange = upd; });
 function upd(){
